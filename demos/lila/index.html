@@ -82,6 +82,7 @@ h2{font-size:clamp(32px,5vw,46px);margin-bottom:26px}
 .moi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
 .ph{aspect-ratio:4/5;border-radius:var(--r);border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);display:grid;place-items:center;text-align:center;color:var(--doux);font-size:14.5px;padding:20px;background:var(--fond)}
 .ph img{width:84px;margin:0 auto 12px}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);filter:sepia(.18)}
 .moi p{color:var(--doux)}.moi p strong{color:var(--texte)}
 
 .infos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
@@ -109,7 +110,7 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
 @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn{transition:none}}
 @media (min-width:861px){.barre{left:auto;right:20px;bottom:20px;width:340px;border-radius:20px}body{padding-bottom:0}}
 @media (max-width:860px){.top nav{display:none}.atouts,.steps{grid-template-columns:1fr}.carte,.infos,.motifs-g,.moi{grid-template-columns:1fr}
-.carte img,.motifs-g img{aspect-ratio:16/11}.ph{max-width:300px;width:100%;aspect-ratio:1}section.s{padding:54px 0}
+.carte img,.motifs-g img{aspect-ratio:16/11}.portrait{max-width:420px;aspect-ratio:1;object-position:center 20%}section.s{padding:54px 0}
 .hero::after{background:linear-gradient(180deg,rgba(30,20,14,.15) 0%,rgba(30,20,14,.55) 45%,rgba(30,20,14,.85) 100%)}.hero{min-height:min(88vh,760px)}}
 @media (max-width:420px){.outils{grid-template-columns:1fr}}
 </style>
@@ -187,7 +188,7 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
 </div></section>
 
 <section class="s"><div class="wrap moi">
-  <div class="ph rev"><div><img src="logo.webp" alt="Logo de Lila Drici">Emplacement pour la photo de Lila</div></div>
+  <img class="portrait rev" src="lila.jpg" alt="Portrait de Lila Drici" width="694" height="868" loading="lazy">
   <div class="rev">
     <p class="eyebrow">Qui suis-je</p><h2>Lila Drici</h2>
     <p>La médecine chinoise m'a aidée à un moment où j'en avais besoin. <strong>C'est devenu une évidence d'en faire mon métier.</strong></p>
