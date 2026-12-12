@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lila Drici · Médecine traditionnelle chinoise à L'Isle-Jourdain</title>
-<meta name="description" content="Lila Drici, praticienne en médecine traditionnelle chinoise à L'Isle-Jourdain (32) : acupression, massage tuina, ventouses, gua sha, moxibustion et aculifting. Rendez-vous au 07 70 33 89 82.">
+<meta name="description" content="Lila Drici, praticienne en médecine traditionnelle chinoise à L'Isle-Jourdain (32) : stimulation des points, massage tuina, ventouses, gua sha, moxibustion et aculifting. Rendez-vous au 07 70 33 89 82.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#2E2622">
 <link rel="icon" href="logo-s.webp">
@@ -87,6 +87,20 @@ h2{font-size:clamp(32px,5vw,46px);margin-bottom:26px}
 .panneau[hidden]{display:none}.carte .deroule li{display:block;align-items:initial}.deroule li::before{font-variant-numeric:lining-nums}
 @media (prefers-reduced-motion:reduce){.panneau{animation:none}}
 @media (max-width:860px){.onglets{width:100%}.onglets button{flex:1;padding:0 12px}}
+.techs-t{font-weight:600;margin:22px 0 10px}
+.techs{display:grid;gap:10px}
+.tech{background:var(--fond2);border-radius:14px;padding:0 18px}
+.tech summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font-weight:600;font-size:16px}
+.tech summary::-webkit-details-marker{display:none}
+.tech summary::after{content:"+";font:500 24px/1 var(--corps);color:var(--accent);transition:transform .2s}
+.tech[open] summary::after{transform:rotate(45deg)}
+.tech summary:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:8px}
+.tech p{margin:0 0 10px;color:var(--doux);font-size:15.5px}.tech p:last-child{margin-bottom:16px}.tech p b{color:var(--texte);font-weight:600}
+.lexique{background:var(--sombre);color:#f3e8da}.lexique h2{color:#fff}.lexique .eyebrow{color:var(--accent2)}.lexique .intro{color:#cdbfae}
+.mots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0}
+.mots>div{background:#3a2f29;border-radius:var(--r);padding:20px 22px}
+.mots dt{font:700 25px/1.1 var(--titre);color:var(--accent2);margin-bottom:6px}
+.mots dd{margin:0;color:#e3d6c6;font-size:15.5px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{background:var(--fond);border-radius:var(--r);padding:26px 22px;counter-increment:s;position:relative}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;font:700 21px var(--titre);margin-bottom:14px;font-variant-numeric:lining-nums}
@@ -137,7 +151,7 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
 
 <header class="top"><div class="wrap top-in">
   <a class="logo" href="#"><img src="logo-s.webp" alt=""><span><b>Lila Drici</b><small>Médecine traditionnelle chinoise</small></span></a>
-  <nav aria-label="Menu"><a href="#motifs">Pourquoi consulter</a><a href="#tarifs">Soins &amp; tarifs</a><a href="#aculifting" data-acu>Aculifting</a><a href="#seance">1<sup>re</sup> séance</a><a href="#infos">Horaires &amp; accès</a></nav>
+  <nav aria-label="Menu"><a href="#motifs">Pourquoi consulter</a><a href="#tarifs">Soins &amp; tarifs</a><a href="#aculifting" data-acu>Aculifting</a><a href="#lexique">Lexique</a><a href="#seance">1<sup>re</sup> séance</a><a href="#infos">Horaires &amp; accès</a></nav>
 </div></header>
 
 <main>
@@ -182,14 +196,15 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
     <div>
       <div class="prix"><span>60 €</span><small>1<sup>re</sup> séance 1 h 30, bilan compris · suivantes 1 h</small></div>
       <p class="pitch">Un soin global pour retrouver de l'énergie et de l'équilibre. Après un temps d'échange, Lila choisit les outils les plus adaptés à ce que vous vivez au moment présent.</p>
-      <div class="outils">
-        <div><b>Acupression</b>Pression des doigts sur des points précis</div>
-        <div><b>Massage tuina</b>Massage traditionnel chinois</div>
-        <div><b>Ventouses</b>Effet décontractant et relaxant</div>
-        <div><b>Gua sha</b>Lissage de la peau à la pierre</div>
-        <div><b>Moxibustion</b>Chaleur douce de l'armoise</div>
-        <div><b>Déplacement</b>À domicile, sur demande</div>
+      <p class="techs-t">Les techniques utilisées</p>
+      <div class="techs">
+        <details class="tech"><summary>Stimulation des points d'acupuncture</summary><p>Vise à réguler la circulation du Qi et du Sang, à harmoniser le Yin et le Yang et à soutenir l'équilibre des organes, pour favoriser la détente et l'autorégulation de l'organisme.</p></details>
+        <details class="tech"><summary>Massage Tuina</summary><p><b>Le principe :</b> un massage qui suit les méridiens et les points d'acupuncture, avec pétrissages, frictions et mobilisations.</p><p><b>La séance :</b> le toucher est plus ou moins tonique selon vos besoins du jour.</p><p><b>Ce que l'on recherche :</b> assouplir les muscles et les articulations, lever des blocages, apaiser, retrouver de la mobilité.</p></details>
+        <details class="tech"><summary>Ventouses</summary><p><b>Le principe :</b> des coupelles créent une aspiration douce sur la peau pour stimuler le Qi et le Sang et disperser le Froid, l'Humidité et le Vent.</p><p><b>La séance :</b> les ventouses restent posées ou se déplacent sur le dos, quelques minutes.</p><p><b>À savoir :</b> des marques rondes temporaires peuvent apparaître et s'estompent en quelques jours.</p></details>
+        <details class="tech"><summary>Gua sha</summary><p><b>Le principe :</b> lissage de la peau avec un outil en laiton, après application d'une huile, pour dissiper les stagnations.</p><p><b>La séance :</b> gestes lents et réguliers, avec une pression adaptée.</p><p><b>À savoir :</b> une rougeur passagère peut apparaître et disparaît en quelques jours.</p></details>
+        <details class="tech"><summary>Moxibustion</summary><p><b>Le principe :</b> la chaleur douce de l'armoise, approchée de points précis, réchauffe les méridiens et soutient le Yang.</p><p><b>La séance :</b> sensation de chaleur agréable, sans contact brûlant avec la peau.</p><p><b>Ce que l'on recherche :</b> réconfort, détente, sensation de chaleur dans le corps.</p></details>
       </div>
+      <p class="note-c">Déplacement à domicile possible, sur demande.</p>
       <p class="note-c">Certaines mutuelles remboursent une partie des séances : renseignez-vous auprès de la vôtre.</p>
     </div>
     <img src="hero.jpg" alt="Salle de soin apaisante, table de massage en lin et lumière dorée" loading="lazy" style="object-position:72% center">
@@ -211,13 +226,27 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
   </div>
 </div></section>
 
+<section class="s lexique" id="lexique"><div class="wrap">
+  <p class="eyebrow">Petit lexique</p><h2>Les repères de la médecine chinoise</h2>
+  <p class="intro">Quelques mots pour comprendre ce dont on parle en séance.</p>
+  <dl class="mots">
+    <div class="rev"><dt>Qi</dt><dd>L'énergie vitale qui anime le corps et lui permet de fonctionner.</dd></div>
+    <div class="rev"><dt>Sang (Xue)</dt><dd>En médecine chinoise, il nourrit et hydrate les tissus et les organes, et accompagne le Qi dans sa circulation.</dd></div>
+    <div class="rev"><dt>Méridiens</dt><dd>Les trajets, ou « canaux », dans lesquels le Qi et le Sang circulent à travers le corps.</dd></div>
+    <div class="rev"><dt>Yin et Yang</dt><dd>Deux forces complémentaires, le calme, le froid et le repos d'un côté, l'activité, la chaleur et le mouvement de l'autre. La santé repose sur leur équilibre.</dd></div>
+    <div class="rev"><dt>Organes (Zang Fu)</dt><dd>Ils désignent à la fois les organes et les fonctions qui leur sont associées, comme la digestion, la respiration ou la gestion des émotions.</dd></div>
+    <div class="rev"><dt>Froid, Chaleur, Humidité, Vent…</dt><dd>Des images pour décrire ce qui peut perturber l'équilibre du corps, par exemple une sensation de froideur, de lourdeur ou des tensions qui se déplacent.</dd></div>
+    <div class="rev"><dt>Stagnation</dt><dd>Une circulation du Qi ou du Sang qui ralentit ou se bloque, souvent ressentie sous forme de tensions ou de raideurs.</dd></div>
+  </dl>
+</div></section>
+
 <section class="s alt" id="seance"><div class="wrap">
   <p class="eyebrow">Votre première séance</p><h2>Comment ça se passe&nbsp;?</h2>
   <p class="intro">Pas besoin de savoir exactement ce dont vous avez besoin : on le découvre ensemble.</p>
   <ol class="steps">
     <li class="rev"><h3>L'échange</h3><p>On parle de ce qui vous amène, de votre sommeil, de votre digestion, de votre rythme de vie.</p></li>
     <li class="rev"><h3>Le bilan</h3><p>Lila repère le déséquilibre présent, selon la lecture de la médecine chinoise.</p></li>
-    <li class="rev"><h3>Le soin</h3><p>Elle choisit les outils adaptés : acupression, tuina, ventouses, moxa ou gua sha. Vous restez au calme.</p></li>
+    <li class="rev"><h3>Le soin</h3><p>Elle choisit les outils adaptés : stimulation des points, tuina, ventouses, moxa ou gua sha. Vous restez au calme.</p></li>
     <li class="rev"><h3>La suite</h3><p>Quelques conseils simples pour le quotidien, et on décide ensemble s'il est utile de se revoir.</p></li>
   </ol>
   <div class="durees"><span><b>1 h 30</b> première séance</span><span><b>1 h</b> séances suivantes</span><span><b>1 h 30</b> aculifting</span></div>
