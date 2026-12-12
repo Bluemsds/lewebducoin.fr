@@ -71,6 +71,22 @@ h2{font-size:clamp(32px,5vw,46px);margin-bottom:26px}
 .outils div{background:var(--fond2);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--doux)}
 .outils b{display:block;color:var(--texte);font-size:15.5px}
 
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:6px;background:var(--fond2);border-radius:99px;width:fit-content;max-width:100%}
+.onglets button{font:600 15.5px var(--corps);color:var(--doux);background:none;border:0;border-radius:99px;min-height:46px;padding:0 22px;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--accent);color:#fff}
+.onglets button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.panneau{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.prix{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.prix span{font:700 54px/1 var(--titre);color:var(--accent);font-variant-numeric:lining-nums}
+.prix small{color:var(--doux);font-size:15px}
+.pitch{font-size:17.5px;margin:0 0 6px}
+.deroule{list-style:none;padding:0;margin:20px 0 0;counter-reset:d}
+.deroule li{counter-increment:d;position:relative;padding:12px 0 12px 46px;border-bottom:1px dashed color-mix(in srgb,var(--texte) 20%,transparent);color:var(--doux);font-size:15.5px}
+.deroule li::before{content:counter(d);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--fond2);color:var(--accent);display:grid;place-items:center;font:700 17px var(--titre)}
+.deroule b{display:block;color:var(--texte)}
+.panneau[hidden]{display:none}.carte .deroule li{display:block;align-items:initial}.deroule li::before{font-variant-numeric:lining-nums}
+@media (prefers-reduced-motion:reduce){.panneau{animation:none}}
+@media (max-width:860px){.onglets{width:100%}.onglets button{flex:1;padding:0 12px}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{background:var(--fond);border-radius:var(--r);padding:26px 22px;counter-increment:s;position:relative}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;font:700 21px var(--titre);margin-bottom:14px;font-variant-numeric:lining-nums}
@@ -121,7 +137,7 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
 
 <header class="top"><div class="wrap top-in">
   <a class="logo" href="#"><img src="logo-s.webp" alt=""><span><b>Lila Drici</b><small>Médecine traditionnelle chinoise</small></span></a>
-  <nav aria-label="Menu"><a href="#motifs">Pourquoi consulter</a><a href="#tarifs">Soins &amp; tarifs</a><a href="#seance">1<sup>re</sup> séance</a><a href="#infos">Horaires &amp; accès</a></nav>
+  <nav aria-label="Menu"><a href="#motifs">Pourquoi consulter</a><a href="#tarifs">Soins &amp; tarifs</a><a href="#aculifting" data-acu>Aculifting</a><a href="#seance">1<sup>re</sup> séance</a><a href="#infos">Horaires &amp; accès</a></nav>
 </div></header>
 
 <main>
@@ -155,24 +171,44 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
   <img class="rev" src="outils.jpg" alt="Ventouses en verre, pierre de gua sha, bâton de moxa et armoise sur un linge" loading="lazy" width="896" height="1120">
 </div></section>
 
-<section class="s" id="tarifs"><div class="wrap carte">
-  <div class="rev">
-    <p class="eyebrow">Soins &amp; tarifs</p><h2>Deux soins, des outils adaptés à vous</h2>
-    <ul>
-      <li><div><span class="n">Séance de médecine chinoise</span><span class="d">Première séance 1 h 30 (bilan compris), suivantes 1 h</span></div><span class="p">60 €</span></li>
-      <li><div><span class="n">Aculifting</span><span class="d">Soin esthétique du visage par stimulation de points · 1 h 30</span></div><span class="p">80 €</span></li>
-    </ul>
-    <div class="outils">
-      <div><b>Acupression</b>Pression des doigts sur des points précis</div>
-      <div><b>Massage tuina</b>Massage traditionnel chinois</div>
-      <div><b>Ventouses</b>Effet décontractant et relaxant</div>
-      <div><b>Gua sha</b>Lissage de la peau à la pierre</div>
-      <div><b>Moxibustion</b>Chaleur douce de l'armoise</div>
-      <div><b>Déplacement</b>À domicile, sur demande</div>
-    </div>
-    <p class="note-c">Certaines mutuelles remboursent une partie des séances : renseignez-vous auprès de la vôtre.</p>
+<section class="s" id="tarifs"><div class="wrap">
+  <p class="eyebrow">Soins &amp; tarifs</p><h2>Choisissez votre soin</h2>
+  <div class="onglets" role="tablist" aria-label="Soins">
+    <button role="tab" id="t-mtc" aria-controls="p-mtc" aria-selected="true">Médecine chinoise</button>
+    <button role="tab" id="t-acu" aria-controls="p-acu" aria-selected="false" tabindex="-1">Aculifting</button>
   </div>
-  <img class="rev" src="visage.jpg" alt="Femme détendue, yeux fermés, pendant un massage du visage" loading="lazy">
+
+  <div class="panneau carte" role="tabpanel" id="p-mtc" aria-labelledby="t-mtc">
+    <div>
+      <div class="prix"><span>60 €</span><small>1<sup>re</sup> séance 1 h 30, bilan compris · suivantes 1 h</small></div>
+      <p class="pitch">Un soin global pour retrouver de l'énergie et de l'équilibre. Après un temps d'échange, Lila choisit les outils les plus adaptés à ce que vous vivez au moment présent.</p>
+      <div class="outils">
+        <div><b>Acupression</b>Pression des doigts sur des points précis</div>
+        <div><b>Massage tuina</b>Massage traditionnel chinois</div>
+        <div><b>Ventouses</b>Effet décontractant et relaxant</div>
+        <div><b>Gua sha</b>Lissage de la peau à la pierre</div>
+        <div><b>Moxibustion</b>Chaleur douce de l'armoise</div>
+        <div><b>Déplacement</b>À domicile, sur demande</div>
+      </div>
+      <p class="note-c">Certaines mutuelles remboursent une partie des séances : renseignez-vous auprès de la vôtre.</p>
+    </div>
+    <img src="hero.jpg" alt="Salle de soin apaisante, table de massage en lin et lumière dorée" loading="lazy" style="object-position:72% center">
+  </div>
+
+  <div class="panneau carte" role="tabpanel" id="p-acu" aria-labelledby="t-acu" hidden>
+    <div>
+      <div class="prix"><span>80 €</span><small>Soin esthétique du visage · 1 h 30</small></div>
+      <p class="pitch">L'aculifting est un soin du visage inspiré de la médecine chinoise. La stimulation de points du visage et le massage accompagnent l'éclat et la tonicité de la peau, dans un vrai moment de détente.</p>
+      <ul class="deroule">
+        <li><b>L'échange</b>Vos attentes, votre peau, votre rythme de vie.</li>
+        <li><b>La préparation</b>Nettoyage doux et mise en condition de la peau.</li>
+        <li><b>Le soin</b>Stimulation des points et massage du visage, du cou et du crâne.</li>
+        <li><b>Le repos</b>Un temps calme avant de repartir, et quelques conseils pour prolonger les effets.</li>
+      </ul>
+      <p class="note-c">Soin de bien-être à visée esthétique, sans promesse de résultat médical.</p>
+    </div>
+    <img src="visage.jpg" alt="Femme détendue, yeux fermés, pendant un massage du visage" loading="lazy">
+  </div>
 </div></section>
 
 <section class="s alt" id="seance"><div class="wrap">
@@ -192,7 +228,7 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
   <div class="rev">
     <p class="eyebrow">Qui suis-je</p><h2>Lila Drici</h2>
     <p>La médecine chinoise m'a aidée à un moment où j'en avais besoin. <strong>C'est devenu une évidence d'en faire mon métier.</strong></p>
-    <p>Diplômée en acupression et en fin de formation en médecine traditionnelle chinoise à Toulouse, j'ai ouvert mon cabinet à L'Isle-Jourdain pour vous accompagner avec écoute et douceur.</p>
+    <p>Diplômée de médecine traditionnelle chinoise, j'ai ouvert mon cabinet à L'Isle-Jourdain pour vous accompagner avec écoute et douceur.</p>
     <div class="btns"><a class="btn btn-l" href="https://www.instagram.com/lila_kaora/" rel="noopener">Suivre @lila_kaora sur Instagram</a></div>
   </div>
 </div></section>
@@ -241,6 +277,11 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
 (function(){
   var m=['Stress, anxiété','Équilibre émotionnel','Fatigue, épuisement','Troubles du sommeil','Douleurs musculaires et articulaires','Migraines','Troubles digestifs','Cycles irréguliers, règles douloureuses','Ménopause, bouffées de chaleur','Jambes lourdes','Bien-être général'];
   document.getElementById('motifs-l').innerHTML=m.map(function(t){return '<li>'+t+'</li>'}).join('');
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()}})});
+  var la=document.querySelector('[data-acu]');if(la)la.addEventListener('click',function(e){e.preventDefault();sel(document.getElementById('t-acu'));document.getElementById('tarifs').scrollIntoView({behavior:'smooth'})});
+  if(location.hash==='#aculifting'){sel(document.getElementById('t-acu'))}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12});
     document.querySelectorAll('.rev').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.rev').forEach(function(el){el.classList.add('vu')})}
 })();
