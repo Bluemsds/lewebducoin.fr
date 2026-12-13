@@ -109,7 +109,14 @@ h2{font-size:clamp(32px,5vw,46px);margin-bottom:26px}
 .durees span{background:var(--sombre);color:#f3e8da;border-radius:99px;padding:9px 18px;font-size:15px}
 .durees b{color:var(--accent2)}
 
-.moi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.moi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:52px;align-items:start}
+.moi .portrait{position:sticky;top:90px}
+.moi .chapo{font:600 24px/1.3 var(--titre);color:var(--texte)}.moi .cle{font:italic 600 22px/1.35 var(--titre);color:var(--accent);border-left:3px solid var(--accent2);padding-left:16px;margin:22px 0}
+.parcours-t{margin:64px 0 24px}
+.parcours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.pc{background:var(--fond2);border-radius:var(--r);padding:22px 24px}
+.pc h3{font-size:22px;margin-bottom:10px}
+.pc ul{margin:0;padding-left:18px;color:var(--doux);font-size:15.5px}.pc li{margin:4px 0}.pc li::marker{color:var(--accent)}
 .ph{aspect-ratio:4/5;border-radius:var(--r);border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);display:grid;place-items:center;text-align:center;color:var(--doux);font-size:14.5px;padding:20px;background:var(--fond)}
 .ph img{width:84px;margin:0 auto 12px}
 .portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);filter:sepia(.18)}
@@ -138,9 +145,10 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
 .barre a:first-child{background:var(--accent)}.barre a:last-child{background:#1f8f4e}
 .rev{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rev.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn{transition:none}}
+@media (max-width:1100px){.top nav{display:none}}
 @media (min-width:861px){.barre{left:auto;right:20px;bottom:20px;width:340px;border-radius:20px}body{padding-bottom:0}}
 @media (max-width:860px){.top nav{display:none}.atouts,.steps{grid-template-columns:1fr}.carte,.infos,.motifs-g,.moi{grid-template-columns:1fr}
-.carte img,.motifs-g img{aspect-ratio:16/11}.portrait{max-width:420px;aspect-ratio:1;object-position:center 20%}section.s{padding:54px 0}
+.carte img,.motifs-g img{aspect-ratio:16/11}.portrait{max-width:420px;aspect-ratio:1;object-position:center 20%}.moi .portrait{position:static}section.s{padding:54px 0}
 .hero::after{background:linear-gradient(180deg,rgba(30,20,14,.15) 0%,rgba(30,20,14,.55) 45%,rgba(30,20,14,.85) 100%)}.hero{min-height:min(88vh,760px)}}
 @media (max-width:420px){.outils{grid-template-columns:1fr}}
 </style>
@@ -151,7 +159,7 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
 
 <header class="top"><div class="wrap top-in">
   <a class="logo" href="#"><img src="logo-s.webp" alt=""><span><b>Lila Drici</b><small>Médecine traditionnelle chinoise</small></span></a>
-  <nav aria-label="Menu"><a href="#motifs">Pourquoi consulter</a><a href="#tarifs">Soins &amp; tarifs</a><a href="#aculifting" data-acu>Aculifting</a><a href="#lexique">Lexique</a><a href="#seance">1<sup>re</sup> séance</a><a href="#infos">Horaires &amp; accès</a></nav>
+  <nav aria-label="Menu"><a href="#motifs">Pourquoi consulter</a><a href="#tarifs">Soins &amp; tarifs</a><a href="#aculifting" data-acu>Aculifting</a><a href="#lexique">Lexique</a><a href="#qui">Qui suis-je</a><a href="#seance">1<sup>re</sup> séance</a><a href="#infos">Horaires &amp; accès</a></nav>
 </div></header>
 
 <main>
@@ -204,7 +212,7 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
         <details class="tech"><summary>Gua sha</summary><p><b>Le principe :</b> lissage de la peau avec un outil en laiton, après application d'une huile, pour dissiper les stagnations.</p><p><b>La séance :</b> gestes lents et réguliers, avec une pression adaptée.</p><p><b>À savoir :</b> une rougeur passagère peut apparaître et disparaît en quelques jours.</p></details>
         <details class="tech"><summary>Moxibustion</summary><p><b>Le principe :</b> la chaleur douce de l'armoise, approchée de points précis, réchauffe les méridiens et soutient le Yang.</p><p><b>La séance :</b> sensation de chaleur agréable, sans contact brûlant avec la peau.</p><p><b>Ce que l'on recherche :</b> réconfort, détente, sensation de chaleur dans le corps.</p></details>
       </div>
-      <p class="note-c">Déplacement à domicile possible, sur demande.</p>
+      <p class="note-c">Déplacement à domicile possible dans l'Ouest toulousain, sur demande.</p>
       <p class="note-c">Certaines mutuelles remboursent une partie des séances : renseignez-vous auprès de la vôtre.</p>
     </div>
     <img src="hero.jpg" alt="Salle de soin apaisante, table de massage en lin et lumière dorée" loading="lazy" style="object-position:72% center">
@@ -252,13 +260,30 @@ footer .bas{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;o
   <div class="durees"><span><b>1 h 30</b> première séance</span><span><b>1 h</b> séances suivantes</span><span><b>1 h 30</b> aculifting</span></div>
 </div></section>
 
-<section class="s"><div class="wrap moi">
+<section class="s" id="qui"><div class="wrap">
+  <div class="moi">
   <img class="portrait rev" src="lila.jpg" alt="Portrait de Lila Drici" width="694" height="868" loading="lazy">
   <div class="rev">
-    <p class="eyebrow">Qui suis-je</p><h2>Lila Drici</h2>
-    <p>La médecine chinoise m'a aidée à un moment où j'en avais besoin. <strong>C'est devenu une évidence d'en faire mon métier.</strong></p>
-    <p>Diplômée de médecine traditionnelle chinoise, j'ai ouvert mon cabinet à L'Isle-Jourdain pour vous accompagner avec écoute et douceur.</p>
+    <p class="eyebrow">À propos</p><h2>Qui suis-je&nbsp;?</h2>
+    <p class="chapo">Je suis Lila Drici, praticienne en médecine traditionnelle chinoise.</p>
+    <p>Après de nombreuses années au sein de l'Éducation nationale, d'abord dans l'enseignement puis dans des fonctions de direction, j'ai choisi de donner une nouvelle orientation à ma vie professionnelle.</p>
+    <p>Ma rencontre avec la médecine traditionnelle chinoise s'est faite à un moment charnière de ma vie, alors que je traversais un burn-out. Je souffrais notamment d'importantes oppressions thoraciques. Dès ma première séance, j'ai ressenti un profond soulagement, comme si une partie du poids que je portais venait de se libérer.</p>
+    <p>Cette expérience a éveillé en moi une véritable curiosité pour cette médecine millénaire et sa manière d'appréhender l'être humain dans sa globalité, en considérant les liens étroits entre le corps, l'esprit et les émotions.</p>
+    <p class="cle">Ce qui était au départ une démarche personnelle est progressivement devenu une vocation.</p>
+    <p>J'ai tout d'abord suivi une formation en acupression auprès de Christophe Duval, à l'issue de laquelle j'ai obtenu mon diplôme.</p>
+    <p>Animée par le désir d'approfondir mes connaissances et d'enrichir ma pratique, j'ai ensuite intégré l'école de médecine traditionnelle chinoise Liang Shen à Toulouse, où je poursuis un cursus complet, associant enseignements théoriques, apprentissages pratiques et stages cliniques auprès de praticiens expérimentés.</p>
+    <p>Mon expérience professionnelle dans l'Éducation nationale, enrichie par ma formation à la communication non violente, m'a permis de développer une qualité d'écoute et une attention particulière aux émotions et aux besoins de chacun. Cette dimension humaine occupe aujourd'hui une place essentielle dans ma pratique.</p>
+    <p>Convaincue que chaque personne est unique, par son histoire, son vécu et sa sensibilité, je privilégie un accompagnement personnalisé, respectueux des besoins et du rythme de chacun, dans un climat de confiance, de bienveillance et de non-jugement.</p>
+    <p>Aujourd'hui, je vous accueille dans mon cabinet à L'Isle-Jourdain, avec le désir de vous accompagner vers un mieux-être physique et émotionnel.</p>
     <div class="btns"><a class="btn btn-l" href="https://www.instagram.com/lila_kaora/" rel="noopener">Suivre @lila_kaora sur Instagram</a></div>
+  </div>
+  </div>
+  <h2 class="parcours-t">Mon parcours et mes compétences</h2>
+  <div class="parcours">
+    <div class="pc rev"><h3>Médecine traditionnelle chinoise</h3><ul><li>Diplômée en acupression auprès de Christophe Duval.</li><li>Cursus approfondi en médecine traditionnelle chinoise à l'école Liang Shen de Toulouse (en quatrième année).</li></ul></div>
+    <div class="pc rev"><h3>Techniques et approches énergétiques étudiées</h3><ul><li>Méthode d'équilibrage du Dr Tan.</li><li>Méthode coréenne du maître Saam.</li><li>Méthode de la Tortue abdominale.</li><li>Tuina (massage traditionnel chinois).</li><li>Moxibustion.</li><li>Ventouses.</li><li>Gua sha.</li></ul></div>
+    <div class="pc rev"><h3>Certification complémentaire</h3><ul><li>Aculifting – technique esthétique du visage.</li></ul></div>
+    <div class="pc rev"><h3>Perfectionnement professionnel</h3><ul><li>Stages cliniques auprès de praticiens expérimentés.</li></ul></div>
   </div>
 </div></section>
 
