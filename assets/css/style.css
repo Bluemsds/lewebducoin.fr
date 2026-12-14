@@ -516,3 +516,4 @@ canvas.reseau{opacity:1}
 .avis-qr .qr{width:180px;height:180px;display:block;margin:0 auto 10px;border-radius:12px;padding:6px;background:#fff;box-shadow:0 0 30px -6px var(--mauve)}
 @media (min-width:900px){.avis{grid-template-columns:1fr auto;padding:40px 48px}.avis-qr{display:block}}
 .avis-sec{padding-top:24px}
+.etapes::before,.etapes::after{z-index:0}.etape{z-index:1}.etape .num{box-shadow:0 0 0 4px var(--nuit),0 0 16px -2px var(--mauve)}
