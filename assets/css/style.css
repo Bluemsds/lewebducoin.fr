@@ -398,7 +398,7 @@ a.offre:hover{border-color:var(--mauve)}
   .offres{grid-template-columns:repeat(3,1fr);align-items:stretch}
   .offre{padding:30px 28px}
   .offre .btn,.offre .lnk{align-self:end}
-  .reals{grid-template-columns:repeat(3,1fr)}
+  .reals{grid-template-columns:repeat(2,1fr)}
   .demos{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
   .demo .phone{--w:250px}
   .points,.astuce-tel{display:none}
