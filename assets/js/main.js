@@ -224,6 +224,75 @@
   }
   doc.querySelectorAll('canvas.mosaique').forEach(mosaique);
 
+  /* Réseau néon : des points reliés, des impulsions qui circulent (connexion) */
+  function reseau(cv) {
+    var ctx = cv.getContext('2d'); if (!ctx) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W, H, pts = [], liens = [], pulses = [], visible = true, der = 0;
+    var dens = parseFloat(cv.dataset.dens || '1'), mx = -999, my = -999;
+    function construit() {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var n = Math.round(Math.min(130, W * H / 8000) * dens);
+      pts = [];
+      for (var i = 0; i < n; i++) {
+        var droite = Math.random() < .7;
+        pts.push({ x: (droite ? .45 + Math.random() * .6 : Math.random()) * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12, r: 1 + Math.random() * 1.6, ph: Math.random() * 6.28 });
+      }
+      pulses = [];
+    }
+    var D = 180;
+    function dessine(t) {
+      if (!W) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      liens = [];
+      for (var i = 0; i < pts.length; i++) {
+        var a = pts[i];
+        if (!calme) { a.x += a.vx; a.y += a.vy; if (a.x < -20 || a.x > W + 20) a.vx *= -1; if (a.y < -20 || a.y > H + 20) a.vy *= -1; }
+        for (var j = i + 1; j < pts.length; j++) {
+          var b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < D) {
+            var al = (1 - d / D) * .5;
+            var near = mx > -500 && (Math.abs((a.x + b.x) / 2 - mx) + Math.abs((a.y + b.y) / 2 - my)) < 220;
+            ctx.strokeStyle = (near ? 'rgba(120,220,255,' : 'rgba(150,100,255,') + Math.min(1, al * (near ? 2.2 : 1.3)) + ')'; ctx.lineWidth = near ? 1.4 : 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            liens.push([a, b]);
+          }
+        }
+      }
+      for (var k = 0; k < pts.length; k++) {
+        var p = pts[k], g = calme ? .8 : .6 + .4 * Math.sin(t / 900 + p.ph);
+        ctx.fillStyle = 'rgba(200,180,255,' + (.35 + .45 * g) + ')';
+        ctx.shadowColor = 'rgba(140,90,255,.9)'; ctx.shadowBlur = 8 * g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      if (!calme) {
+        if (liens.length && pulses.length < 18 && Math.random() < .18) {
+          var l = liens[(Math.random() * liens.length) | 0];
+          pulses.push({ a: l[0], b: l[1], u: 0, v: .012 + Math.random() * .02, c: Math.random() < .35 ? '120,220,255' : '170,120,255' });
+        }
+        for (var q = pulses.length - 1; q >= 0; q--) {
+          var s = pulses[q]; s.u += s.v;
+          if (s.u >= 1) { pulses.splice(q, 1); continue; }
+          var x = s.a.x + (s.b.x - s.a.x) * s.u, y = s.a.y + (s.b.y - s.a.y) * s.u;
+          ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(' + s.c + ',1)'; ctx.shadowBlur = 18;
+          ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
+          ctx.strokeStyle = 'rgba(' + s.c + ',.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - (s.b.x - s.a.x) * .12, y - (s.b.y - s.a.y) * .12); ctx.stroke();
+        }
+      }
+      ctx.shadowBlur = 0;
+    }
+    function boucle(t) { requestAnimationFrame(boucle); if (!visible || t - der < 33) return; der = t; dessine(t); }
+    construit();
+    if (calme) dessine(0); else requestAnimationFrame(boucle);
+    var to;
+    window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(function () { construit(); dessine(performance.now()); }, 150); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv);
+    cv.parentNode.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+    cv.parentNode.addEventListener('pointerleave', function () { mx = my = -999; });
+  }
+  doc.querySelectorAll('canvas.reseau').forEach(reseau);
+
   /* Assistant IA (n8n) : rien n'est chargé avant le premier clic sur la bulle */
   var bulle = doc.querySelector('.chat-bulle');
   if (bulle) bulle.addEventListener('click', function () {
