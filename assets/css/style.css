@@ -450,3 +450,69 @@ a.offre:hover{border-color:var(--mauve)}
   .servs{grid-template-columns:repeat(2,1fr)}
   .nav a{padding:10px 9px}
 }
+/* Accueil v4 : haut de page orienté bénéfice */
+.titre{font-size:clamp(2.5rem,10.5vw,5.4rem);line-height:.92;letter-spacing:-.045em;text-transform:uppercase}
+.titre span{display:block}
+.preuves{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:0;color:var(--gris);font-size:.95rem}
+.preuves li::before{content:"✓";color:var(--ok);margin-right:8px}
+.scene{display:grid;gap:12px;width:100%;max-width:440px;justify-self:center;padding:20px;border:1px solid var(--trait);border-radius:24px;background:color-mix(in srgb,var(--nuit-2) 90%,transparent);box-shadow:0 30px 80px -30px color-mix(in srgb,var(--mauve) 55%,transparent)}
+.scene-top{display:flex;align-items:center;gap:10px;color:var(--gris);font-size:.88rem;padding:0 2px 4px}
+.scene-top svg{width:20px;height:20px;color:var(--lilas)}
+.scene-top b{color:var(--craie);font-weight:500;font-size:1.1rem}
+.notif2{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--nuit-3);border:1px solid var(--trait)}
+.notif2 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--mauve) 20%,transparent);color:var(--mauve)}
+.notif2 .ic svg{width:21px;height:21px}
+.notif2 small{display:block;color:var(--gris);font-size:.78rem}
+.notif2 p{margin:2px 0 0;font-size:.96rem;color:var(--craie);line-height:1.35}
+.notif2.ia{border-color:color-mix(in srgb,var(--mauve) 60%,var(--trait));background:color-mix(in srgb,var(--mauve) 10%,var(--nuit-3))}
+.scene-fin{font-family:var(--f-main);font-weight:600;color:var(--lilas);font-size:1.45rem;text-align:center;margin:6px 0 0}
+.scene-ex{font-size:.72rem;color:var(--pave);text-align:right;margin:-6px 2px 0}
+.demo-sec .vitrine{justify-self:center}
+@media (min-width:900px){.demo-sec .duo-in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px}}
+@media (prefers-reduced-motion:no-preference){
+  .notif2,.scene-fin{animation:entre .6s var(--ease) both;animation-delay:calc(var(--i) * .7s + .4s)}
+  @keyframes entre{from{opacity:0;transform:translateY(14px) scale(.98)}}
+}
+/* v8 : titres en police de la marque (comme le logo), sans majuscules forcées ; plus de violet à carreaux */
+h1,h2,.titre,.phero h1,.cta h2{font-family:var(--f-marque);font-weight:600;text-transform:none;letter-spacing:-.015em}
+.titre{font-size:clamp(2.4rem,9.5vw,4.7rem);line-height:1.02}
+.phero h1{font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.02}
+.cta h2{font-size:clamp(2.6rem,10vw,5rem);line-height:1}
+.px{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--mauve);text-shadow:0 0 22px color-mix(in srgb,var(--mauve) 50%,transparent)}
+canvas.mosaique{opacity:.35}
+/* v9 : thème « néon branché » (réseau de points reliés au lieu des pavés) */
+canvas.reseau{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.kicker::before{width:22px;height:2px;border-radius:2px;background:var(--mauve);box-shadow:0 0 10px var(--mauve)}
+.ruban li::after{width:8px;height:8px;border-radius:50%;box-shadow:0 0 12px var(--mauve)}
+.btn-main{box-shadow:0 0 0 1px color-mix(in srgb,var(--mauve) 60%,transparent),0 10px 34px -8px color-mix(in srgb,var(--mauve) 80%,transparent)}
+/* v10 : néon plus clinquant */
+canvas.reseau{opacity:1}
+.hero::after{background:radial-gradient(90% 70% at 18% 40%,color-mix(in srgb,var(--nuit) 85%,transparent) 25%,transparent 70%),linear-gradient(180deg,transparent 65%,var(--nuit))}
+.titre .px,.cta .px{color:#E9A6FF;text-shadow:0 0 6px #fff3,0 0 14px var(--mauve),0 0 34px var(--mauve),0 0 70px color-mix(in srgb,var(--mauve) 70%,transparent)}
+@media (prefers-reduced-motion:no-preference){
+  .titre .px{animation:neon 6s infinite}
+  @keyframes neon{0%,88%,92%,100%{opacity:1}90%{opacity:.55}91%{opacity:.9}}
+}
+.scene{position:relative;border:1px solid transparent;background:linear-gradient(var(--nuit-2),var(--nuit-2)) padding-box,conic-gradient(from var(--ang,0deg),#C06BE0,#78DCFF,#E3C8F2,#C06BE0) border-box;box-shadow:0 0 40px -6px color-mix(in srgb,var(--mauve) 70%,transparent),0 0 90px -20px #78DCFF55}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@media (prefers-reduced-motion:no-preference){.scene{animation:tourne 8s linear infinite}@keyframes tourne{to{--ang:360deg}}}
+.notif2.ia{box-shadow:0 0 22px -6px var(--mauve)}
+.btn-main{box-shadow:0 0 0 1px #E3C8F2aa,0 0 18px var(--mauve),0 10px 40px -6px var(--mauve)}
+.brand img{filter:drop-shadow(0 0 8px var(--mauve))}
+.kicker{color:#E9A6FF;text-shadow:0 0 10px color-mix(in srgb,var(--mauve) 70%,transparent)}
+.ruban{border-block:1px solid color-mix(in srgb,var(--mauve) 45%,transparent);box-shadow:0 0 30px -10px var(--mauve) inset}
+.ruban li::after{background:#78DCFF;box-shadow:0 0 12px #78DCFF}
+@media (max-width:600px){.hero canvas.reseau{opacity:.55}}
+/* v10b : violet plus profond, aligné sur le logo (moins rose) */
+.titre .px,.cta .px{color:#B57BFF;text-shadow:0 0 4px #ffffff22,0 0 12px #8B5CF6,0 0 30px #7C3AED,0 0 60px #7C3AED99}
+.kicker{color:#B57BFF;text-shadow:0 0 10px #7C3AED99}
+.scene{background:linear-gradient(var(--nuit-2),var(--nuit-2)) padding-box,conic-gradient(from var(--ang,0deg),#8B5CF6,#78DCFF,#A78BFA,#8B5CF6) border-box;box-shadow:0 0 40px -6px #7C3AEDb0,0 0 90px -20px #78DCFF55}
+:root{--mauve:#A26BFF;--mauve-f:#7C3AED;--lilas:#D6C8FF}
+/* Bloc avis Google */
+.avis{display:grid;gap:28px;align-items:center;padding:28px;border-radius:24px;border:1px solid color-mix(in srgb,var(--mauve) 45%,var(--trait));background:color-mix(in srgb,var(--mauve) 8%,var(--nuit-2));box-shadow:0 0 50px -20px var(--mauve)}
+.avis h2{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.05;margin:10px 0 12px}
+.avis .lead{margin-bottom:18px}
+.avis-qr{display:none;margin:0;text-align:center;color:var(--gris);font-size:.85rem}
+.avis-qr .qr{width:180px;height:180px;display:block;margin:0 auto 10px;border-radius:12px;padding:6px;background:#fff;box-shadow:0 0 30px -6px var(--mauve)}
+@media (min-width:900px){.avis{grid-template-columns:1fr auto;padding:40px 48px}.avis-qr{display:block}}
+.avis-sec{padding-top:24px}
