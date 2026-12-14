@@ -473,3 +473,10 @@ a.offre:hover{border-color:var(--mauve)}
   .notif2,.scene-fin{animation:entre .6s var(--ease) both;animation-delay:calc(var(--i) * .7s + .4s)}
   @keyframes entre{from{opacity:0;transform:translateY(14px) scale(.98)}}
 }
+/* v8 : titres en police de la marque (comme le logo), sans majuscules forcées ; plus de violet à carreaux */
+h1,h2,.titre,.phero h1,.cta h2{font-family:var(--f-marque);font-weight:600;text-transform:none;letter-spacing:-.015em}
+.titre{font-size:clamp(2.4rem,9.5vw,4.7rem);line-height:1.02}
+.phero h1{font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.02}
+.cta h2{font-size:clamp(2.6rem,10vw,5rem);line-height:1}
+.px{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--mauve);text-shadow:0 0 22px color-mix(in srgb,var(--mauve) 50%,transparent)}
+canvas.mosaique{opacity:.35}
