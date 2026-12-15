@@ -517,3 +517,46 @@ canvas.reseau{opacity:1}
 @media (min-width:900px){.avis{grid-template-columns:1fr auto;padding:40px 48px}.avis-qr{display:block}}
 .avis-sec{padding-top:24px}
 .etapes::before,.etapes::after{z-index:0}.etape{z-index:1}.etape .num{box-shadow:0 0 0 4px var(--nuit),0 0 16px -2px var(--mauve)}
+/* v12 — mini-diagnostic (page Automatisation) */
+.diag-in{display:grid;gap:28px}
+@media(min-width:960px){.diag-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}}
+.diag{position:relative;background:color-mix(in srgb,var(--nuit) 80%,#1d1430);border:1px solid color-mix(in srgb,var(--mauve) 35%,transparent);border-radius:22px;padding:22px;box-shadow:0 0 40px -18px var(--mauve)}
+@media(min-width:640px){.diag{padding:30px}}
+.diag-pas{display:flex;gap:8px;list-style:none;margin:0 0 22px;padding:0;counter-reset:p}
+.diag-pas li{flex:1;counter-increment:p;font-size:.82rem;color:var(--gris);padding-top:10px;border-top:3px solid color-mix(in srgb,var(--craie) 14%,transparent)}
+.diag-pas li::before{content:counter(p) ". "}
+.diag-pas li.on{color:var(--lilas);border-color:var(--mauve)}
+.ecran-t{font-family:var(--f-marque);font-weight:600;font-size:1.3rem;margin:0 0 16px;color:var(--craie)}
+.ecran-t small{display:block;font-family:inherit;font-size:.86rem;color:var(--gris);margin-top:4px}
+.choix-grille{display:grid;gap:10px}
+@media(min-width:560px){.choix-grille{grid-template-columns:1fr 1fr}}
+.choix,.puce{position:relative;cursor:pointer}
+.choix input,.puce input{position:absolute;opacity:0;width:1px;height:1px}
+.choix span{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--craie) 16%,transparent);background:color-mix(in srgb,var(--craie) 4%,transparent);transition:border-color .2s,background .2s}
+.choix span::before{content:"";flex:none;width:20px;height:20px;border-radius:6px;border:2px solid color-mix(in srgb,var(--craie) 35%,transparent);transition:.2s}
+.choix input:checked+span{border-color:var(--mauve);background:color-mix(in srgb,var(--mauve) 16%,transparent)}
+.choix input:checked+span::before{background:var(--mauve) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23140A1C' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--mauve)}
+.choix input:focus-visible+span,.puce input:focus-visible+span{outline:2px solid var(--lilas);outline-offset:2px}
+.groupe{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--craie) 10%,transparent)}
+.groupe:first-of-type{border-top:0;padding-top:0}
+.groupe-t{margin:0 0 10px;color:var(--lilas);font-weight:500}
+.q{display:block;border:0;margin:0 0 14px;padding:0}
+.q>span,.q legend{display:block;font-size:.95rem;color:var(--craie);margin-bottom:8px;padding:0}
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.puce span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--craie) 18%,transparent);font-size:.93rem;transition:.2s}
+.puce input:checked+span{background:var(--mauve);border-color:var(--mauve);color:#140A1C!important;font-weight:600;opacity:1}
+#diagnostic{scroll-margin-top:84px}
+.diag input:not([type=checkbox]):not([type=radio]),.diag textarea{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--craie) 18%,transparent);background:var(--nuit);color:var(--craie);font:inherit;font-size:1rem}
+.diag textarea{min-height:76px;resize:vertical}
+.diag input:focus,.diag textarea:focus{outline:none;border-color:var(--mauve);box-shadow:0 0 0 3px color-mix(in srgb,var(--mauve) 30%,transparent)}
+.diag .invalide{border-color:#ff7a8a!important}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.diag-rgpd{font-size:.8rem;line-height:1.5;color:var(--gris);margin:6px 0 0}
+.diag-rgpd a{color:var(--lilas)}
+.diag-err{color:#ff9aa6;font-size:.9rem;margin:10px 0 0;min-height:1px}
+.diag-err:empty{display:none}
+.diag-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.diag-nav .btn{flex:0 1 auto}
+@media(max-width:520px){.diag-nav .btn{flex:1 1 auto}}
+.ecran.fin p:not(.ecran-t){color:var(--gris)}
+.diag[aria-busy=true] [type=submit]{opacity:.6;pointer-events:none}
