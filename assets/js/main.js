@@ -341,3 +341,78 @@
     });
   });
 })();
+
+/* Mini-diagnostic (page Automatisation) : 3 écrans, envoi au webhook n8n, repli WhatsApp */
+(function () {
+  var f = document.querySelector('form.diag');
+  if (!f) return;
+  var ecrans = f.querySelectorAll('.ecran'), pas = f.querySelectorAll('.diag-pas li');
+  function montre(e) {
+    ecrans.forEach(function (x) { x.hidden = x.dataset.e !== String(e); });
+    pas.forEach(function (li, i) { li.classList.toggle('on', i < Number(e) || isNaN(Number(e))); });
+    var sec = document.getElementById('diagnostic');
+    if (sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function err(ecran, txt) { ecran.querySelector('.diag-err').textContent = txt || ''; }
+  function besoins() { return Array.prototype.map.call(f.querySelectorAll('[name=besoins]:checked'), function (c) { return c.value; }); }
+  f.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var ecran = b.closest('.ecran'), n = Number(ecran.dataset.e);
+    if (b.hasAttribute('data-retour')) { montre(n - 1); return; }
+    if (!b.hasAttribute('data-suite')) return;
+    if (n === 1) {
+      var bs = besoins();
+      if (!bs.length) { err(ecran, 'Cochez au moins une case.'); return; }
+      err(ecran);
+      f.querySelectorAll('.groupe').forEach(function (g) { g.hidden = bs.indexOf(g.dataset.besoin) < 0; });
+    }
+    montre(n + 1);
+  });
+  function resume() {
+    var noms = { site: 'Site internet', avis: 'Avis Google', assistant: 'Assistant IA', devis: 'Devis et factures', rdv: 'Rendez-vous', commandes: 'Commandes', autre: 'Je ne sais pas encore' };
+    var bs = besoins(), rep = [];
+    f.querySelectorAll('.groupe').forEach(function (g) {
+      if (g.hidden) return;
+      g.querySelectorAll('.q').forEach(function (q) {
+        var titre = (q.querySelector('legend') || q.querySelector('span')).textContent, val;
+        var t = q.querySelector('textarea');
+        if (t) val = t.value.trim();
+        else val = Array.prototype.map.call(q.querySelectorAll('input:checked'), function (i) { return i.value; }).join(', ');
+        if (val) rep.push({ besoin: noms[g.dataset.besoin], question: titre, reponse: val });
+      });
+    });
+    var m = f.querySelector('[name=moment]:checked');
+    return {
+      besoins: bs.map(function (k) { return noms[k]; }), reponses: rep,
+      nom: f.nom.value.trim(), commerce: f.commerce.value.trim(), tel: f.tel.value.trim(),
+      moment: m ? m.value : '', page: location.pathname, envoye: new Date().toISOString()
+    };
+  }
+  function texteWA(d) {
+    var l = ['Bonjour David, voici mon mini-diagnostic :', 'Besoins : ' + d.besoins.join(', ')];
+    d.reponses.forEach(function (r) { l.push('- ' + r.question + ' ' + r.reponse); });
+    l.push('Nom : ' + d.nom, 'Commerce : ' + d.commerce, 'Tél : ' + d.tel);
+    if (d.moment) l.push('Rappel : ' + d.moment);
+    return l.join('\n');
+  }
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var ecran = f.querySelector('[data-e="3"]'), manque = false;
+    ['nom', 'commerce', 'tel'].forEach(function (k) {
+      var ok = f[k].value.trim().length > 1 && (k !== 'tel' || /^[+\d][\d .-]{8,}$/.test(f[k].value.trim()));
+      f[k].classList.toggle('invalide', !ok); if (!ok) manque = true;
+    });
+    if (manque) { err(ecran, 'Il manque votre nom, votre commerce ou un numéro valide.'); return; }
+    err(ecran);
+    if (f.site_web.value) { montre('ok'); return; } /* robot */
+    var d = resume();
+    f.querySelector('[data-wa]').href = 'https://wa.me/33766920291?text=' + encodeURIComponent(texteWA(d));
+    f.setAttribute('aria-busy', 'true');
+    var ctl = window.AbortController ? new AbortController() : null;
+    var minuteur = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+    fetch(f.dataset.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); montre('ok'); if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'diagnostic-envoye', event: true }); })
+      .catch(function () { montre('ko'); })
+      .then(function () { clearTimeout(minuteur); f.removeAttribute('aria-busy'); });
+  });
+})();
