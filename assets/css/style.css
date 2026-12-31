@@ -164,8 +164,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   --chat--toggle--active--background:var(--mauve-f);
   --chat--toggle--color:#140A1C;
 }
-.chat-bulle{position:fixed;right:var(--chat--window--right);bottom:var(--chat-bas);z-index:44;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--mauve);color:#140A1C;box-shadow:0 10px 30px -8px color-mix(in srgb,var(--mauve) 70%,transparent);transition:transform .2s var(--ease),background .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
+.chat-bulle{position:fixed;right:var(--chat--window--right);bottom:var(--chat-bas);z-index:44;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--mauve);color:#140A1C;box-shadow:0 10px 30px -8px color-mix(in srgb,var(--mauve) 70%,transparent);transition:transform .2s var(--ease),background .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
 .chat-bulle svg{width:26px;height:26px}
+.chat-bulle svg.neon{width:48px;height:48px;filter:drop-shadow(0 0 4px #fff)}
+@media (prefers-reduced-motion:no-preference){.chat-bulle svg.neon circle:nth-of-type(2){animation:neon-lueur 2.6s ease-in-out infinite}}
+@keyframes neon-lueur{50%{opacity:.55}}
 .chat-bulle:hover{background:var(--lilas);transform:scale(1.05)}
 .chat-bulle[aria-busy="true"]{opacity:.6;pointer-events:none}
 .chat-bulle[hidden]{display:none}
